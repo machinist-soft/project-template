@@ -1,0 +1,57 @@
+# Локальная разработка на PostgreSQL (app + db).
+#
+# Запуск (из корня проекта):
+#   copy .env.example .env      # Windows; впишите SECRET_KEY
+#   docker compose up --build
+#
+# Приложение: http://127.0.0.1:8000. База наружу не публикуется (нужна только app).
+# Строку DATABASE_URL в .env для этого режима задавать не нужно — её подставляет
+# сервис app ниже (хост db). По умолчанию (без Docker) остаётся SQLite.
+
+name: project-dev
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vector}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vector}
+      POSTGRES_DB: ${POSTGRES_DB:-vector}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "pg_isready -U $${POSTGRES_USER:-vector} -d $${POSTGRES_DB:-vector}"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-vector}:${POSTGRES_PASSWORD:-vector}@db:5432/${POSTGRES_DB:-vector}
+      # Одна реплика в dev — миграции при старте удобны.
+      MIGRATE_ON_STARTUP: "true"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  db_data:

@@ -1,0 +1,28 @@
+# Виртуальное окружение и кеши Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Секреты и окружение
+.env
+.env.stand
+
+# База данных (артефакт)
+*.db
+*.db.bak
+*.sqlite3
+
+# Portable PostgreSQL (локальная разработка)
+.pg/
+.pgdata/
+
+# IDE
+.idea/
+.vscode/

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/style.css?v={{ asset_v('css/style.css') }}">
+  <script defer src="/static/js/app.js?v={{ asset_v('js/app.js') }}"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a class="brand-mark" href="/" aria-label="{{ app_name }} — на главную">{{ app_name }}</a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Основная навигация">
+        <a class="nav-link is-active" href="/" aria-current="page">Главная</a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-title">
+            <span class="product-mark">{{ app_name }}</span>
+            <h1 class="page-title">{% block page_title %}Главная{% endblock %}</h1>
+          </div>
+          <div class="topbar-tools">{% block topbar_tools %}{% endblock %}</div>
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <dialog id="app-confirm" class="modal modal-confirm" aria-labelledby="app-confirm-title">
+    <form method="dialog" class="modal-body">
+      <h2 class="modal-title" id="app-confirm-title">Подтвердите действие</h2>
+      <p class="modal-text" data-confirm-text></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" value="cancel" data-confirm-cancel>Отмена</button>
+        <button type="submit" class="btn btn-primary" value="ok" data-confirm-ok>ОК</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" data-toast-stack aria-live="polite"></div>
+</body>
+</html>

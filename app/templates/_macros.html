@@ -1,0 +1,11 @@
+{% macro help_icon(text, href=None) -%}
+<span class="help-icon" role="img" tabindex="0" aria-label="{{ text }}" title="{{ text }}">i</span>
+{%- if href %}<a class="help-link" href="{{ href }}">Подробнее</a>{% endif %}
+{%- endmacro %}
+
+
+{% macro user_label(user) -%}
+{%- if user -%}
+<span class="user-label">{{ user.full_name }}{% if user.position %} — {{ user.position }}{% endif %}</span>
+{%- else -%}—{%- endif -%}
+{%- endmacro %}

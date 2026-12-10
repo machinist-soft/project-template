@@ -1,0 +1,30 @@
+# Веб-фреймворк и сервер
+fastapi~=0.115
+uvicorn[standard]>=0.30.0,<1.0
+
+# База данных и миграции
+sqlalchemy~=2.0
+alembic~=1.13
+# Драйвер PostgreSQL (стенд и прод). aiosqlite — для тестов и локального SQLite.
+asyncpg>=0.29.0,<1.0
+aiosqlite>=0.20.0,<1.0
+
+# Валидация и настройки
+pydantic~=2.7
+pydantic-settings~=2.3
+
+# Шаблоны и формы
+jinja2>=3.1.0,<4.0
+python-multipart>=0.0.9,<1.0
+
+# HTTP-клиент (нужен тестам; пригодится для внешних API)
+httpx>=0.27.0,<1.0
+
+# Тесты
+pytest>=9.0,<10.0
+pytest-asyncio>=1.0,<2.0
+
+# --- Если понадобится авторизация -------------------------------------------
+# fastapi-users[sqlalchemy]~=15.0   # ВАЖНО: API 15+; понижение до v14 ломает вход/выход
+# pwdlib[argon2]>=0.2.0,<1.0
+# python-jose[cryptography]>=3.3,<4.0

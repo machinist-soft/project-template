@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — {{ app_name }}{% endblock %}
+{% block page_title %}Главная{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2 class="card-title">Каркас готов</h2>
+  <p class="lead">
+    Это заглушка шаблона. Дальше — пройти <code>docs/tasks/new-project-checklist.md</code>
+    и заменить страницу на реальную.
+  </p>
+
+  <ul class="checklist">
+    <li>Модели и миграции: <code>app/models/</code>, <code>alembic/versions/</code></li>
+    <li>API: <code>app/api/</code>, сервисы: <code>app/services/</code></li>
+    <li>Шаблоны: <code>app/templates/</code>, стили: <code>app/static/css/style.css</code></li>
+    <li>Правила работы: <code>AGENTS.md</code>, <code>docs/contract.md</code></li>
+  </ul>
+
+  <p class="muted">
+    Проверка живости приложения — <a href="/health">/health</a>.
+  </p>
+</section>
+{% endblock %}
