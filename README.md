@@ -1,7 +1,7 @@
 # Проект
 
 > Одна фраза: что это за система, для кого и зачем. Заменяется при старте проекта —
-> см. «С чего начать», шаг 3.
+> см. `docs/tasks/new-project-checklist.md`, шаг 2.
 
 Каркас: FastAPI + SQLAlchemy (async) + Alembic + Jinja2 без сборки, тесты на SQLite
 в памяти, PostgreSQL — через `DATABASE_URL`. Бизнес-логики пока нет: `/health` и
@@ -70,7 +70,7 @@ copy .env.example .env            # впишите SECRET_KEY (любая стр
 
 | Хочу | Куда смотреть |
 |---|---|
-| Поменять название проекта | `docs/tasks/new-project-checklist.md`, шаг 1 |
+| Поменять название проекта | `docs/tasks/new-project-checklist.md`, шаг 2 (`APP_NAME`) |
 | Добавить таблицу | модель в `app/models/`, затем `alembic revision --autogenerate` и **просмотр миграции глазами** |
 | Добавить эндпоинт | `app/api/`, схема запроса/ответа в `app/schemas/`, тест в `tests/` |
 | Добавить страницу | маршрут в `app/pages/routes.py`, шаблон в `app/templates/` (наследовать `base.html`) |
