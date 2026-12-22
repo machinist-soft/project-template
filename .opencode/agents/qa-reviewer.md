@@ -14,6 +14,9 @@ permissions:
     resource: ".venv/Scripts/python.exe -m pytest*"
     effect: allow
   - action: shell
+    resource: ".venv\Scripts\python.exe -m pytest*"
+    effect: allow
+  - action: shell
     resource: "python -m pytest*"
     effect: allow
   - action: shell
