@@ -117,7 +117,7 @@ app/
 alembic/               # миграции; 0001 — пустая baseline
 tests/                 # pytest; основная масса на SQLite в памяти
 tests/pg/              # набор на живом PostgreSQL, включается TEST_POSTGRES_URL
-docs/                  # статус, контракт, техдолг, ТЗ
+docs/                  # статус, контракт, техдолг, ТЗ, нумерация задач (roadmap.yaml)
 .opencode/             # агенты, навыки, плагин параллельных сессий
 DESIGN.md              # дизайн-система
 AGENTS.md              # правила работы
